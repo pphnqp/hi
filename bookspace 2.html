@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BookSpace – Những cuốn sách đáng đọc</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --kem: #f5eddc; --xanh: #1f3a4d; --cam: #c2672f; --nau: #8a6a4a; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+    body { margin: 0; background: var(--kem); color: #24303a; font-family: "Be Vietnam Pro", sans-serif; font-size: 17px; line-height: 1.7; }
+    h1, h2, h3, .logo { font-family: "Playfair Display", Georgia, serif; color: var(--xanh); margin: 0; line-height: 1.3; }
+    .wrap { max-width: 1050px; margin: 0 auto; padding: 0 20px; }
+    .btn { display: inline-block; background: var(--xanh); color: #fff; border: 0; padding: 12px 26px; border-radius: 999px; font-size: 1rem; cursor: pointer; text-decoration: none; transition: .2s; }
+    .btn:hover { background: var(--cam); transform: translateY(-2px); }
+
+    /* ===== HEADER ===== */
+    header { position: sticky; top: 0; background: var(--kem); border-bottom: 1px solid #ddd0b9; z-index: 10; }
+    .nav { display: flex; justify-content: space-between; align-items: center; height: 64px; }
+    .logo { font-size: 1.5rem; font-weight: 700; text-decoration: none; }
+    .logo span { color: var(--cam); }
+    .menu { display: flex; gap: 24px; list-style: none; margin: 0; padding: 0; }
+    .menu a { color: #24303a; text-decoration: none; }
+    .menu a:hover { color: var(--cam); }
+    #nutMenu { display: none; background: none; border: 0; font-size: 1.8rem; color: var(--xanh); cursor: pointer; }
+
+    /* ===== TRANG CHỦ ===== */
+    .hero { text-align: center; padding: 80px 0; }
+    .hero h1 { font-size: clamp(2rem, 6vw, 3.6rem); }
+    .hero p { max-width: 560px; margin: 16px auto 28px; color: #625c50; }
+    section { padding: 60px 0; }
+    .tools { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 32px; }
+    #timKiem { flex: 1 1 240px; padding: 10px 16px; border: 1.5px solid #ddd0b9; border-radius: 999px; font-size: 1rem; font-family: inherit; }
+    .loc { padding: 8px 16px; border: 1.5px solid #ddd0b9; background: #fff; border-radius: 999px; cursor: pointer; font-size: .95rem; font-family: inherit; }
+    .loc.dang-chon { background: var(--cam); color: #fff; border-color: var(--cam); }
+    .luoi { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
+    .the { background: #fbf6ea; border: 1px solid #ddd0b9; border-radius: 14px; padding: 20px; transition: .25s; }
+    .the:hover { transform: translateY(-6px); box-shadow: 0 12px 28px rgba(31, 58, 77, .18); }
+    .bia { width: 140px; height: 200px; margin: 0 auto 16px; border-radius: 4px 10px 10px 4px; color: #fff; padding: 16px 14px 16px 20px; display: flex; flex-direction: column; justify-content: space-between; border-left: 10px solid rgba(0, 0, 0, .25); box-shadow: 0 8px 18px rgba(0, 0, 0, .25); }
+    .bia b { font-size: 1.05rem; line-height: 1.3; }
+    .bia.bia-anh { padding: 0; overflow: hidden; }
+    .bia.bia-anh img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .tacgia { color: var(--nau); margin: 2px 0; }
+    .theloai { display: inline-block; font-size: .85rem; color: var(--cam); border: 1px solid var(--cam); border-radius: 999px; padding: 0 10px; }
+    .sao { color: var(--cam); margin: 6px 0; }
+    .mota { color: #625c50; font-size: .95rem; }
+    .khong-co { grid-column: 1 / -1; text-align: center; color: #625c50; }
+    .vi-sao { background: var(--xanh); color: var(--kem); }
+    .vi-sao h2, .vi-sao h3 { color: var(--kem); }
+    .loi-ich { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px; margin-top: 28px; }
+    footer { padding: 32px 0; text-align: center; color: #625c50; font-size: .95rem; }
+    footer a { color: var(--xanh); margin: 0 8px; }
+
+    /* ===== TRANG GIỚI THIỆU SÁCH ===== */
+    #trangSach { display: none; max-width: 760px; padding-top: 24px; padding-bottom: 60px; }
+    #trangSach h3 { margin: 28px 0 6px; }
+    .quay-lai { display: inline-block; padding: 8px 20px; border: 1.5px solid var(--xanh); border-radius: 999px; color: var(--xanh); font-size: .95rem; font-weight: 600; text-decoration: none; transition: .2s; }
+    .quay-lai:hover { background: var(--xanh); color: #fff; }
+    body.xem-sach #trangSach { display: block; }
+    body.xem-sach .hero, body.xem-sach section, body.xem-sach footer { display: none; }
+
+    @media (max-width: 700px) {
+      #nutMenu { display: block; }
+      .menu { display: none; position: absolute; top: 64px; left: 0; right: 0; background: var(--kem); flex-direction: column; gap: 0; padding: 8px 20px; border-bottom: 1px solid #ddd0b9; }
+      .menu.mo { display: flex; }
+      .menu a { display: block; padding: 10px 0; }
+      .hero { padding: 50px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="#trangchu">Book<span>Space</span></a>
+      <button id="nutMenu" aria-label="Mở menu">☰</button>
+      <ul class="menu" id="menu">
+        <li><a href="#trangchu">Trang chủ</a></li>
+        <li><a href="#sach">Sách nổi bật</a></li>
+        <li><a href="#vechungtoi">Về chúng tôi</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <div class="hero" id="trangchu">
+    <div class="wrap">
+      <h1>Những cuốn sách đáng đọc</h1>
+      <p>“Mỗi cuốn sách là một thế giới, mỗi trang sách là một hành trình.” Hãy cùng khám phá những tác phẩm ý nghĩa, nuôi dưỡng tâm hồn và tìm thấy những giá trị đẹp đẽ qua từng trang sách.</p>
+      <a class="btn" href="#sach">Khám phá ngay</a>
+    </div>
+  </div>
+
+  <section id="sach">
+    <div class="wrap">
+      <h2>Sách nổi bật</h2>
+      <div class="tools">
+        <input id="timKiem" type="search" placeholder="Tìm theo tên sách hoặc tác giả">
+        <div id="boLoc"></div>
+      </div>
+      <div class="luoi" id="danhSach"></div>
+    </div>
+  </section>
+
+  <section class="vi-sao" id="vechungtoi">
+    <div class="wrap">
+      <h2>Vì sao nên đọc sách?</h2>
+      <div class="loi-ich">
+        <div><h3>Mở rộng kiến thức</h3><p>Sách đưa bạn đến những điều mới mẻ mà cuộc sống hằng ngày khó chạm tới.</p></div>
+        <div><h3>Phát triển tư duy</h3><p>Đọc sách giúp bạn biết đặt câu hỏi và suy nghĩ sâu sắc hơn.</p></div>
+        <div><h3>Nuôi dưỡng cảm xúc</h3><p>Những trang sách hay giúp bạn thấu hiểu người khác và bình yên với chính mình.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trang riêng của từng cuốn sách -->
+  <div class="wrap" id="trangSach"></div>
+
+  <footer>
+    <div class="wrap">
+      <p><b>BookSpace</b> – © 2026 Bảo lưu mọi quyền.</p>
+      <p>
+        <a href="https://www.facebook.com" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.instagram.com" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.youtube.com" target="_blank" rel="noopener">YouTube</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    var sach = [
+      {
+        ten: "Sự im lặng của bầy cừu",
+        tacGia: "Thomas Harris",
+        theLoai: "Trinh thám, tâm lý tội phạm, kinh dị.",
+        sao: 5,
+        mau: "#1f3a4d",
+        anh: "https://bizweb.dktcdn.net/thumb/1024x1024/100/625/048/products/suimlangcuabaycuu-7c5b377e-acc8-43ad-9c69-3cd372bee50b-f81eaf7a-85b8-4d6c-a6dc-92272a1bbdd9.jpg?v=1769398206787",
+        ngan: "Sự im lặng của bầy cừu bắt nguồn từ ký ức tuổi thơ của Clarice. Tiếng kêu của những con cừu non tượng trưng cho nỗi sợ hãi, sự bất lực và những ám ảnh mà cô luôn muốn thoát khỏi.",
+        loiNoiDau: "Một vụ án đang bế tắc, một học viên FBI còn non kinh nghiệm và một tù nhân vô cùng nguy hiểm. Cuốn sách đưa người đọc vào cuộc đấu trí, nơi muốn tìm ra kẻ ác thì phải dám đối diện với nỗi sợ của chính mình.",
+        cotTruyen: "Clarice Starling được cử đến gặp Hannibal Lecter, một bác sĩ tâm thần đồng thời là kẻ sát nhân đang bị giam. Cô cần ông gợi ý để truy tìm kẻ giết người hàng loạt Buffalo Bill, đổi lại phải kể cho ông nghe ký ức của mình.",
+        baiHoc: "- Khắc họa sâu sắc tâm lý con người, đặc biệt là những góc tối trong suy nghĩ và hành vi của tội phạm.<br><br>- Xây dựng những màn đấu trí căng thẳng, kết hợp giữa yếu tố trinh thám và kinh dị tâm lý.<br><br>- Khai thác những chủ đề như nỗi sợ hãi, tổn thương quá khứ, bản năng con người và ranh giới giữa thiện – ác."
+      },
+      {
+        ten: "Nhà Giả Kim",
+        tacGia: "Paulo Coelho",
+        theLoai: "Tiểu thuyết",
+        sao: 5,
+        mau: "#b5602b",
+        anh: "https://www.netabooks.vn/Data/Sites/1/Product/6476/nha-gia-kim-01.jpg",
+        ngan: "Hành trình theo đuổi ước mơ của một chàng trai trẻ, truyền cảm hứng về lòng can đảm và niềm tin.",
+        loiNoiDau: "Ai cũng từng có một ước mơ, nhưng không phải ai cũng dám lên đường. Qua chuyến đi của một chàng chăn cừu, cuốn sách gợi ta lắng nghe trái tim và để ý những dấu hiệu trên đường đời.",
+        cotTruyen: "Santiago, chàng chăn cừu người Tây Ban Nha, nhiều lần mơ thấy kho báu ở Kim tự tháp Ai Cập. Cậu bán đàn cừu, vượt sa mạc, gặp nhà giả kim và dần hiểu ra điều quý giá nằm cả trong hành trình.",
+        baiHoc: "- Truyền tải thông điệp ý nghĩa về việc dám ước mơ và kiên trì theo đuổi mục tiêu.<br><br>Khuyến khích con người tin tưởng vào bản thân, không dễ dàng bỏ cuộc trước khó khăn.<br><br>Giúp người đọc nhận ra giá trị của những trải nghiệm và bài học trong cuộc sống.<br><br>Đề cao tình yêu, niềm tin, lòng dũng cảm và sự trưởng thành."
+      },
+      {
+        ten: "Tuổi Trẻ Đáng Giá Bao Nhiêu",
+        tacGia: "Rosie Nguyễn",
+        theLoai: "Phát triển bản thân",
+        sao: 4,
+        mau: "#3f6b5a",
+        anh: "https://bizweb.dktcdn.net/thumb/1024x1024/100/625/048/products/tuoitredanggiabaonhieu01-dce1acf4-c4ca-4986-9241-e5270998adb0.jpg?v=1769397539127",
+        ngan: "Dành cho những người trẻ đang trên hành trình tìm kiếm bản thân và định hướng tương lai. Cuốn sách khuyến khích chúng ta sống hết mình, học hỏi và không ngừng phát triển bản thân.",
+        loiNoiDau: "Tuổi trẻ trôi qua rất nhanh, vậy ta nên dùng nó thế nào? Cuốn sách là lời trò chuyện của một người đi trước, mời bạn đọc nhìn lại cách mình đang học, đang làm và đang sống.",
+        cotTruyen: "Đây không phải truyện có cốt truyện. Tác giả chia sẻ trải nghiệm xoay quanh việc học, đi làm và đi đây đó, từ đó gợi ý cách để mỗi người trẻ tự tìm hướng đi.",
+        baiHoc: "Cuốn sách góp phần thay đổi suy nghĩ của người trẻ về cách sử dụng thời gian, học tập và phát triển bản thân. Tác phẩm truyền cảm hứng sống tích cực, tự lập, có trách nhiệm và dám theo đuổi những điều mình mong muốn. Qua đó, mỗi người hiểu rằng giá trị của tuổi trẻ không nằm ở việc đạt được bao nhiêu thành công, mà còn ở những gì đã học hỏi, trải nghiệm và nỗ lực trong hành trình trưởng thành."
+      },
+      {
+        ten: "Đi qua hoa cúc",
+        tacGia: "Nguyễn Nhật Ánh",
+        theLoai: "Tiểu thuyết tình cảm, văn học thiếu nhi",
+        sao: 4,
+        mau: "#6e5436",
+        anh: "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1629103846i/9047825.jpg",
+        ngan: "Kể về những rung động đầu đời, tình yêu tuổi trẻ và những kỷ niệm trong sáng của tuổi học trò. Cuốn sách mang đến cảm xúc nhẹ nhàng, sâu lắng nhưng cũng đầy tiếc nuối về những tháng ngày đã qua.",
+        loiNoiDau: "Có những tình cảm đầu đời chẳng dễ gọi tên, nhưng nhớ rất lâu. Cuốn sách đưa ta về một làng quê yên ả, nơi một cậu bé bắt đầu biết thương, biết buồn và lớn lên.",
+        cotTruyen: "Cậu bé Trường dành cho chị Ngà một tình cảm đặc biệt. Khi chị có tình yêu riêng, cậu chứng kiến những niềm vui, nỗi buồn của chị và dần trưởng thành.",
+        baiHoc: "Tác phẩm giúp người đọc thêm trân trọng tuổi thơ, tình yêu và những mối quan hệ trong cuộc sống. Đồng thời, câu chuyện khơi gợi sự đồng cảm, nuôi dưỡng tâm hồn và nhắc nhở mỗi người hãy sống chân thành, biết yêu thương trước khi những điều quý giá trở thành kỷ niệm."
+      },
+      {
+        ten: "Hoàng tử bé",
+        tacGia: "Antoine de Saint-Exupéry",
+        theLoai: "Văn học thiếu nhi",
+        sao: 5,
+        mau: "#8c3f3a",
+        anh: "https://bizweb.dktcdn.net/thumb/1024x1024/100/625/048/products/hoangtube-34670c44-b2fa-4313-99fc-a2ad3da6b303-1d8257f8-7c37-470f-9589-d890f14eb163.jpg?v=1769398190357",
+        ngan: "Kể về hành trình khám phá các hành tinh của một hoàng tử nhỏ. Cuốn sách mang đến những thông điệp sâu sắc về tình yêu, tình bạn, lòng nhân ái và cách nhìn nhận cuộc sống.",
+        loiNoiDau: "Người lớn nào cũng từng là trẻ con, chỉ là nhiều người đã quên. Câu chuyện nhỏ này mời ta nhìn lại thế giới bằng đôi mắt trẻ thơ và bằng trái tim.",
+        cotTruyen: "Một phi công gặp nạn giữa sa mạc Sahara thì gặp Hoàng tử bé đến từ tiểu hành tinh B-612. Cậu kể về bông hồng của mình, những người lớn kỳ lạ cậu đã gặp và chú cáo dạy cậu về tình bạn.",
+        baiHoc: "Cuốn sách giúp người đọc nhìn nhận lại cách sống, biết yêu thương, trân trọng các mối quan hệ và tìm thấy ý nghĩa trong những điều bình dị. Tác phẩm phù hợp với nhiều lứa tuổi bởi những bài học nhân văn sâu sắc."
+      }
+    ];
+
+    var theLoaiDangChon = "Tất cả";
+    var khungDanhSach = document.getElementById("danhSach");
+    var oTimKiem = document.getElementById("timKiem");
+
+    function veSao(n) {
+      return "★★★★★".slice(0, n) + "☆☆☆☆☆".slice(0, 5 - n);
+    }
+
+    // Ảnh: tìm trong thư mục "anh" trước, không có thì lấy ảnh trên mạng
+    function veBia(s) {
+      var i = sach.indexOf(s);
+      return '<div class="bia bia-anh" style="background:' + s.mau + '">' +
+        '<img src="anh/' + (i + 1) + '.jpg" alt="Bìa sách ' + s.ten + '" ' +
+        'referrerpolicy="no-referrer" onerror="anhLoi(this,' + i + ')"></div>';
+    }
+
+    function anhLoi(img, i) {
+      if (!img.dataset.thuMang) {
+        img.dataset.thuMang = "roi";
+        img.src = sach[i].anh;
+      } else {
+        // Cả hai đều lỗi: hiện bìa chữ
+        var bia = img.parentElement;
+        bia.classList.remove("bia-anh");
+        bia.innerHTML = "<b>" + sach[i].ten + "</b><small>" + sach[i].tacGia + "</small>";
+      }
+    }
+
+    function boDau(t) {
+      return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
+    }
+
+    function hienThi() {
+      var tuKhoa = boDau(oTimKiem.value.trim());
+      var html = "";
+      sach.forEach(function (s, i) {
+        var dungLoai = theLoaiDangChon === "Tất cả" || s.theLoai === theLoaiDangChon;
+        var dungTu = boDau(s.ten).indexOf(tuKhoa) > -1 || boDau(s.tacGia).indexOf(tuKhoa) > -1;
+        if (dungLoai && dungTu) {
+          html += '<article class="the">' + veBia(s) +
+            '<h3>' + s.ten + '</h3>' +
+            '<p class="tacgia">' + s.tacGia + '</p>' +
+            '<span class="theloai">' + s.theLoai + '</span>' +
+            '<div class="sao">' + veSao(s.sao) + '</div>' +
+            '<p class="mota">' + s.ngan + '</p>' +
+            '<a class="btn" href="#cuon-' + i + '">Xem chi tiết</a></article>';
+        }
+      });
+      khungDanhSach.innerHTML = html || '<p class="khong-co">Không tìm thấy sách phù hợp.</p>';
+    }
+
+    function taoBoLoc() {
+      var dsLoai = ["Tất cả"];
+      sach.forEach(function (s) {
+        if (dsLoai.indexOf(s.theLoai) < 0) dsLoai.push(s.theLoai);
+      });
+      var khung = document.getElementById("boLoc");
+      dsLoai.forEach(function (loai) {
+        var nut = document.createElement("button");
+        nut.className = "loc" + (loai === theLoaiDangChon ? " dang-chon" : "");
+        nut.textContent = loai;
+        nut.onclick = function () {
+          theLoaiDangChon = loai;
+          document.querySelectorAll(".loc").forEach(function (n) {
+            n.classList.remove("dang-chon");
+          });
+          nut.classList.add("dang-chon");
+          hienThi();
+        };
+        khung.appendChild(nut);
+        khung.appendChild(document.createTextNode(" "));
+      });
+    }
+
+    // Đổi giữa trang chủ và trang sách dựa vào địa chỉ (#cuon-0, #cuon-1, ...)
+    function doiTrang() {
+      var m = location.hash.match(/^#cuon-(\d+)$/);
+      var s = m && sach[m[1]];
+      document.body.classList.toggle("xem-sach", !!s);
+      if (s) {
+        document.getElementById("trangSach").innerHTML =
+          '<p><a class="quay-lai" href="#sach">← Quay lại danh sách</a></p>' + veBia(s) +
+          '<h2>' + s.ten + '</h2>' +
+          '<p class="tacgia">Tác giả: ' + s.tacGia + '</p>' +
+          '<span class="theloai">' + s.theLoai + '</span>' +
+          '<h3>Lời nói đầu</h3><p>' + s.loiNoiDau + '</p>' +
+          '<h3>Cốt truyện</h3><p>' + s.cotTruyen + '</p>' +
+          '<h3>Đánh giá</h3><div class="sao">' + veSao(s.sao) + '</div><p>' + s.baiHoc + '</p>';
+        window.scrollTo({ top: 0, behavior: "instant" });
+      } else {
+        var muc = document.getElementById(location.hash.slice(1));
+        if (muc) muc.scrollIntoView();
+      }
+    }
+
+    var menu = document.getElementById("menu");
+    document.getElementById("nutMenu").onclick = function () {
+      menu.classList.toggle("mo");
+    };
+    menu.onclick = function (e) {
+      if (e.target.tagName === "A") menu.classList.remove("mo");
+    };
+
+    oTimKiem.oninput = hienThi;
+    window.addEventListener("hashchange", doiTrang);
+    taoBoLoc();
+    hienThi();
+    doiTrang();
+  </script>
+</body>
+</html>
